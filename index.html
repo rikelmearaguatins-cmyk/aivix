@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avix — Criação de sites, automações e T.I.</title>
+<meta name="description" content="Avix desenvolve sites, automações e presta serviços de T.I. para empresas que querem crescer online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F2F1ED;
+    --surface: #FFFFFF;
+    --ink: #1A1B18;
+    --ink-soft: #5B5C56;
+    --ink-faint: #8A8B84;
+    --line: #DEDCD3;
+    --accent: #2C5A47;
+    --accent-dark: #1F4235;
+    --accent-soft: #E3EAE4;
+    --radius-s: 10px;
+    --radius-m: 18px;
+    --radius-l: 28px;
+    --maxw: 1180px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family: 'Space Grotesk', sans-serif;
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  p{ margin:0; }
+  a{ color: inherit; text-decoration: none; }
+  img,svg{ display:block; max-width:100%; }
+  ul{ margin:0; padding:0; list-style:none; }
+  button{ font-family: inherit; cursor:pointer; }
+
+  :focus-visible{
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: 1px solid transparent;
+    transition: transform .18s ease, background .18s ease, border-color .18s ease, color .18s ease;
+  }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn-primary{
+    background: var(--ink);
+    color: #fff;
+  }
+  .btn-primary:hover{ background: var(--accent-dark); }
+  .btn-ghost{
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover{ border-color: var(--ink); }
+  .btn-on-dark{
+    background: #fff;
+    color: var(--accent-dark);
+  }
+  .btn-on-dark:hover{ background: var(--accent-soft); }
+
+  .eyebrow{
+    font-size: 0.95rem;
+    color: var(--accent-dark);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position: sticky;
+    top:0;
+    z-index: 50;
+    background: rgba(242,241,237,0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    height: 78px;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size: 1.35rem;
+  }
+  .logo-mark{
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--accent);
+    position: relative;
+    flex-shrink:0;
+  }
+  .logo-mark::after{
+    content:"";
+    position:absolute;
+    width:10px; height:10px;
+    background: #fff;
+    border-radius: 3px;
+    top:10px; left:10px;
+  }
+  .nav-links{
+    display:flex;
+    gap: 36px;
+    align-items:center;
+  }
+  .nav-links a{
+    font-size: 0.96rem;
+    color: var(--ink-soft);
+    font-weight:500;
+    transition: color .15s ease;
+  }
+  .nav-links a:hover{ color: var(--ink); }
+  .nav-actions{ display:flex; align-items:center; gap:18px; }
+  .nav-toggle{
+    display:none;
+    width: 42px; height:42px;
+    border-radius: 10px;
+    border:1px solid var(--line);
+    background: var(--surface);
+    align-items:center;
+    justify-content:center;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    content:"";
+    display:block;
+    width: 18px; height:2px;
+    background: var(--ink);
+    position:relative;
+    transition: transform .2s ease, opacity .2s ease;
+  }
+  .nav-toggle span::before{ position:absolute; top:-6px; }
+  .nav-toggle span::after{ position:absolute; top:6px; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding: 96px 0 110px;
+    overflow:hidden;
+    background-image: radial-gradient(circle, #DBD9CE 1px, transparent 1px);
+    background-size: 22px 22px;
+    background-position: -10px -10px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 55%, rgba(242,241,237,0) 100%);
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+    max-width: 12ch;
+  }
+  .hero-sub{
+    margin-top: 22px;
+    font-size: 1.12rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    margin-top: 34px;
+    flex-wrap: wrap;
+  }
+  .hero-trust{
+    margin-top: 30px;
+    font-size: 0.88rem;
+    color: var(--ink-faint);
+  }
+
+  .browser-card{
+    position:relative;
+    background: var(--surface);
+    border-radius: var(--radius-l);
+    border: 1px solid var(--line);
+    box-shadow: 0 30px 70px -30px rgba(26,27,24,0.25);
+    overflow:hidden;
+    animation: rise .8s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .browser-bar{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .dots{ display:flex; gap:6px; }
+  .dots span{ width:9px; height:9px; border-radius:50%; background: var(--line); }
+  .browser-url{
+    flex:1;
+    background: var(--bg);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+  }
+  .browser-body{ padding: 26px; display:flex; flex-direction:column; gap:16px; }
+  .skel-row{ height: 10px; border-radius:6px; background: var(--line); }
+  .skel-block{
+    height: 108px;
+    border-radius: var(--radius-s);
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+    display:flex;
+    align-items:flex-end;
+    padding:16px;
+  }
+  .skel-block .skel-row{ background: rgba(255,255,255,0.5); width: 55%; }
+  .skel-cols{ display:grid; grid-template-columns: repeat(3,1fr); gap:12px; }
+  .skel-cols .skel-row{ height: 46px; background: var(--accent-soft); }
+
+  .float-badge{
+    position:absolute;
+    right: -18px;
+    bottom: 34px;
+    background: var(--ink);
+    color:#fff;
+    padding: 14px 18px;
+    border-radius: var(--radius-m);
+    font-size: 0.85rem;
+    font-weight:600;
+    box-shadow: 0 18px 40px -14px rgba(0,0,0,0.4);
+    animation: rise .8s .15s cubic-bezier(.2,.8,.2,1) both;
+    max-width: 190px;
+    line-height:1.35;
+  }
+  .float-badge b{ display:block; font-family:'Space Grotesk',sans-serif; font-size:1.4rem; }
+
+  @keyframes rise{
+    from{ opacity:0; transform: translateY(22px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  /* ---------- Stats ---------- */
+  .stats{
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .stats-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat{
+    padding: 34px 24px;
+    text-align:center;
+    border-left: 1px solid var(--line);
+  }
+  .stat:first-child{ border-left:none; }
+  .stat b{
+    display:block;
+    font-family:'Space Grotesk',sans-serif;
+    font-size: 2rem;
+    color: var(--accent-dark);
+  }
+  .stat span{ font-size: 0.88rem; color: var(--ink-soft); }
+
+  /* ---------- Section shared ---------- */
+  section{ padding: 108px 0; }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap: 40px;
+    margin-bottom: 52px;
+  }
+  .section-head h2{ font-size: clamp(1.9rem, 3vw, 2.6rem); max-width: 16ch; }
+  .section-head p{ color: var(--ink-soft); max-width: 38ch; font-size: 1.02rem; }
+
+  /* ---------- Services (bento) ---------- */
+  .service-featured{
+    background: var(--accent);
+    color: #fff;
+    border-radius: var(--radius-l);
+    padding: 48px;
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items:center;
+    margin-bottom: 22px;
+  }
+  .service-featured h3{ color:#fff; font-size: 1.9rem; }
+  .service-featured p{ color: rgba(255,255,255,0.82); margin-top:14px; max-width: 42ch; }
+  .service-featured .btn{ margin-top: 26px; }
+  .service-tag{
+    display:inline-block;
+    background: rgba(255,255,255,0.14);
+    color:#fff;
+    font-size: 0.8rem;
+    font-weight:600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .mini-sites{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .mini-site{
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: var(--radius-s);
+    padding: 14px;
+    height: 108px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+  .mini-site .m-dots{ display:flex; gap:4px; }
+  .mini-site .m-dots span{ width:5px; height:5px; border-radius:50%; background: rgba(255,255,255,0.5); }
+  .mini-site .m-line{ height:6px; border-radius:4px; background: rgba(255,255,255,0.35); }
+  .mini-site .m-line.short{ width: 60%; }
+
+  .service-row{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .service-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: 32px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .service-card:hover{ border-color: var(--accent); transform: translateY(-4px); }
+  .service-icon{
+    width: 46px; height:46px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom: 20px;
+  }
+  .service-icon svg{ width:22px; height:22px; stroke: var(--accent-dark); }
+  .service-card h4{ font-size: 1.15rem; margin-bottom: 10px; }
+  .service-card p{ color: var(--ink-soft); font-size: 0.96rem; }
+
+  /* ---------- Process ---------- */
+  .process{ background: var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .process-row{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+  .process-step{
+    padding: 0 28px 0 0;
+    position:relative;
+  }
+  .process-step:not(:last-child)::after{
+    content:"";
+    position:absolute;
+    top: 22px;
+    right: -14px;
+    width: 28px;
+    height:1px;
+    background: var(--line);
+  }
+  .process-num{
+    font-family:'Space Grotesk',sans-serif;
+    font-size: 0.95rem;
+    color: var(--accent-dark);
+    font-weight:600;
+    margin-bottom: 18px;
+  }
+  .process-step h4{ font-size: 1.08rem; margin-bottom:10px; }
+  .process-step p{ color: var(--ink-soft); font-size: 0.94rem; }
+
+  /* ---------- Portfolio ---------- */
+  .portfolio-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .port-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    overflow:hidden;
+  }
+  .port-preview{
+    height: 190px;
+    padding: 22px;
+    display:flex;
+    flex-direction:column;
+    gap: 12px;
+    justify-content:center;
+  }
+  .port-preview .p-bar{ height:8px; width:40%; border-radius:4px; background: rgba(255,255,255,0.55); }
+  .port-preview .p-line{ height:8px; border-radius:4px; background: rgba(255,255,255,0.4); }
+  .port-preview .p-line.w60{ width:60%; }
+  .port-preview .p-line.w80{ width:80%; }
+  .port-a{ background: linear-gradient(135deg, #2C5A47, #4C7C68); }
+  .port-b{ background: linear-gradient(135deg, #2A2C27, #5B5C56); }
+  .port-c{ background: linear-gradient(135deg, #6C5A3E, #A98D5E); }
+  .port-info{ padding: 22px; border-top: 1px solid var(--line); }
+  .port-info span{ font-size: 0.82rem; color: var(--accent-dark); font-weight:600; }
+
+    /* ---------- Pricing ---------- */
+  .pricing-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: stretch;
+  }
+  .price-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: 36px 32px;
+    display:flex;
+    flex-direction:column;
+  }
+  .price-card.featured{
+    background: var(--ink);
+    border-color: var(--ink);
+    position:relative;
+    transform: translateY(-10px);
+  }
+  .price-tag{
+    position:absolute;
+    top: -13px;
+    left: 32px;
+    background: var(--accent);
+    color:#fff;
+    font-size: 0.78rem;
+    font-weight:600;
+    padding: 5px 14px;
+    border-radius: 999px;
+  }
+  .price-name{ font-size: 1.2rem; margin-bottom: 8px; }
+  .price-card.featured .price-name{ color:#fff; }
+  .price-desc{ color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 24px; }
+  .price-card.featured .price-desc{ color: rgba(255,255,255,0.7); }
+  .price-value{
+    display:flex;
+    align-items:baseline;
+    gap: 6px;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--line);
+  }
+  .price-card.featured .price-value{ border-color: rgba(255,255,255,0.16); }
+  .price-value b{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.4rem;
+    color: var(--ink);
+  }
+  .price-card.featured .price-value b{ color:#fff; }
+  .price-value span{ font-size: 0.9rem; color: var(--ink-faint); }
+  .price-card.featured .price-value span{ color: rgba(255,255,255,0.55); }
+  .price-list{
+    display:flex;
+    flex-direction:column;
+    gap: 14px;
+    margin-bottom: 30px;
+    flex-grow:1;
+  }
+  .price-list li{
+    display:flex;
+    align-items:flex-start;
+    gap: 10px;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+  }
+  .price-card.featured .price-list li{ color: rgba(255,255,255,0.8); }
+  .price-list svg{
+    width:16px; height:16px;
+    stroke: var(--accent);
+    flex-shrink:0;
+    margin-top: 3px;
+  }
+  .price-card.featured .price-list svg{ stroke: #fff; }
+  .price-card .btn{ justify-content:center; width:100%; }
+
+  @media (max-width: 980px){
+    .pricing-grid{ grid-template-columns: 1fr; }
+    .price-card.featured{ transform:none; }
+  }
+  .port-info h4{ margin-top: 8px; font-size: 1.08rem; }
+
+  /* ---------- Testimonials ---------- */
+  .testi-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .testi-card{
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    padding: 30px;
+    display:flex;
+    flex-direction:column;
+    gap: 22px;
+  }
+  .testi-card p{ font-size: 1rem; color: var(--ink); }
+  .testi-person{ display:flex; align-items:center; gap:12px; }
+  .testi-avatar{
+    width: 38px; height:38px;
+    border-radius:50%;
+    background: var(--accent-soft);
+    color: var(--accent-dark);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size: 0.85rem;
+  }
+  .testi-person b{ display:block; font-size: 0.92rem; }
+  .testi-person span{ font-size: 0.82rem; color: var(--ink-faint); }
+
+  /* ---------- CTA ---------- */
+  .cta{
+    background: var(--ink);
+    border-radius: var(--radius-l);
+    padding: 64px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap: 40px;
+    color:#fff;
+  }
+  .cta h2{ color:#fff; font-size: clamp(1.8rem, 3vw, 2.3rem); max-width: 16ch; }
+  .cta p{ color: rgba(255,255,255,0.7); margin-top: 12px; max-width: 36ch; }
+  .cta-actions{ display:flex; gap:14px; flex-shrink:0; }
+
+  /* ---------- Footer ---------- */
+  footer{ padding: 80px 0 34px; }
+  .footer-grid{
+    display:grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 54px;
+    border-bottom: 1px solid var(--line);
+  }
+  .footer-brand p{ color: var(--ink-soft); margin-top: 14px; max-width: 32ch; font-size: 0.95rem; }
+  .footer-col h5{ font-size: 0.9rem; margin-bottom: 18px; color: var(--ink-faint); font-weight:600; }
+  .footer-col ul{ display:flex; flex-direction:column; gap: 12px; }
+  .footer-col a{ font-size: 0.94rem; color: var(--ink-soft); }
+  .footer-col a:hover{ color: var(--ink); }
+  .footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top: 28px;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+    flex-wrap:wrap;
+    gap: 14px;
+  }
+  .socials{ display:flex; gap: 14px; }
+  .socials a{
+    width: 36px; height:36px;
+    border-radius:50%;
+    border: 1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .socials a:hover{ border-color: var(--ink); }
+  .socials svg{ width:16px; height:16px; stroke: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .browser-card, .float-badge{ animation:none; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px){
+    .hero-grid{ grid-template-columns: 1fr; }
+    .float-badge{ right: 14px; }
+    .stats-grid{ grid-template-columns: repeat(2,1fr); }
+    .stat:nth-child(3){ border-left:none; }
+    .stat{ border-bottom: 1px solid var(--line); }
+    .service-featured{ grid-template-columns: 1fr; }
+    .service-row{ grid-template-columns: 1fr 1fr; }
+    .process-row{ grid-template-columns: 1fr 1fr; row-gap: 34px; }
+    .process-step:nth-child(2)::after{ display:none; }
+    .portfolio-grid{ grid-template-columns: 1fr 1fr; }
+    .testi-grid{ grid-template-columns: 1fr; }
+    .footer-grid{ grid-template-columns: 1fr 1fr; row-gap: 34px; }
+    .cta{ flex-direction:column; align-items:flex-start; }
+  }
+
+  @media (max-width: 680px){
+    .wrap{ padding: 0 20px; }
+    .nav-links, .nav-actions .btn-ghost{ display:none; }
+    .nav-toggle{ display:flex; }
+    .nav.open .nav-links{
+      display:flex;
+      position:fixed;
+      inset: 78px 0 0 0;
+      background: var(--bg);
+      flex-direction:column;
+      padding: 34px 24px;
+      gap: 26px;
+      align-items:flex-start;
+      border-top: 1px solid var(--line);
+    }
+    .nav-links a{ font-size: 1.1rem; }
+    .hero{ padding: 60px 0 70px; }
+    section{ padding: 72px 0; }
+    .section-head{ flex-direction:column; align-items:flex-start; }
+    .service-row{ grid-template-columns: 1fr; }
+    .process-row{ grid-template-columns: 1fr; }
+    .process-step::after{ display:none !important; }
+    .portfolio-grid{ grid-template-columns: 1fr; }
+    .footer-grid{ grid-template-columns: 1fr; }
+    .stats-grid{ grid-template-columns: 1fr 1fr; }
+    .cta{ padding: 40px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav" id="nav">
+    <a href="#top" class="logo"><span class="logo-mark"></span>Avix</a>
+    <nav class="nav-links">
+      <a href="#servicos">Serviços</a>
+      <a href="#processo">Como funciona</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#contato" class="btn btn-ghost">Falar com a equipe</a>
+      <a href="https://wa.me/5563991096328?text=Bem%20vindo%20a%20AVIX" class="btn btn-primary" target="_blank">Solicitar orçamento</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Sites que colocam sua empresa para vender.</h1>
+        <p class="hero-sub">A Avix projeta e desenvolve sites rápidos, automações e infraestrutura de T.I. para negócios que precisam de presença digital séria — do primeiro rascunho ao suporte contínuo.</p>
+        <div class="hero-actions">
+          <a href="https://wa.me/5563991096328?text=Bem%20vindo%20a%20AVIX" class="btn btn-primary" target="_blank">Solicitar orçamento</a>
+          <a href="#servicos" class="btn btn-ghost">Ver serviços</a>
+        </div>
+        <p class="hero-trust">Empresas de varejo, saúde e serviços já rodam com sites feitos pela Avix.</p>
+      </div>
+
+      <div class="browser-card">
+        <div class="browser-bar">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="browser-url">avix.com.br/seu-projeto</div>
+        </div>
+        <div class="browser-body">
+          <div class="skel-row" style="width:38%"></div>
+          <div class="skel-block"><div class="skel-row"></div></div>
+          <div class="skel-cols">
+            <div class="skel-row"></div>
+            <div class="skel-row"></div>
+            <div class="skel-row"></div>
+          </div>
+        </div>
+        <div class="float-badge">Site no ar em<b>1 dia</b>do briefing ao lançamento</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><b>95+</b><span>sites entregues</span></div>
+      <div class="stat"><b>4 anos</b><span>de mercado</span></div>
+      <div class="stat"><b>24/7</b><span>suporte técnico</span></div>
+      <div class="stat"><b>98%</b><span>clientes satisfeitos</span></div>
+    </div>
+  </div>
+
+  <section id="servicos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>O que a Avix faz por você</h2>
+        <p>Criação de sites é o nosso foco principal — e também cuidamos do que sustenta seu negócio online.</p>
+      </div>
+
+      <div class="service-featured">
+        <div>
+          <span class="service-tag">Nosso foco</span>
+          <h3>Criação de sites institucionais, lojas virtuais e landing pages</h3>
+          <p>Projetamos e codificamos sites sob medida, responsivos e otimizados para carregar rápido e converter visitantes em clientes.</p>
+          <a href="#contato" class="btn btn-on-dark">Quero um site</a>
+        </div>
+        <div class="mini-sites">
+          <div class="mini-site">
+            <div class="m-dots"><span></span><span></span><span></span></div>
+            <div><div class="m-line"></div><div class="m-line short" style="margin-top:6px"></div></div>
+          </div>
+          <div class="mini-site">
+            <div class="m-dots"><span></span><span></span><span></span></div>
+            <div><div class="m-line"></div><div class="m-line short" style="margin-top:6px"></div></div>
+          </div>
+          <div class="mini-site">
+            <div class="m-dots"><span></span><span></span><span></span></div>
+            <div><div class="m-line"></div><div class="m-line short" style="margin-top:6px"></div></div>
+          </div>
+          <div class="mini-site">
+            <div class="m-dots"><span></span><span></span><span></span></div>
+            <div><div class="m-line"></div><div class="m-line short" style="margin-top:6px"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-row">
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+          </div>
+          <h4>Automações</h4>
+          <p>Fluxos que eliminam tarefas repetitivas: integrações, chatbots, disparo de mensagens e rotinas conectadas aos seus sistemas.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+          </div>
+          <h4>Produtos para computador</h4>
+          <p>Venda de peças, periféricos e equipamentos, com indicação técnica para montar ou atualizar sua estrutura.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6l-8-4z"/></svg>
+          </div>
+          <h4>Suporte e serviços de T.I.</h4>
+          <p>Manutenção, redes, backup e suporte contínuo para manter sua operação funcionando sem sustos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="planos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Planos para criação de sites</h2>
+        <p>Escolha o formato que combina com o momento do seu negócio. Domínio e hospedagem são cobrados à parte.</p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <div class="price-card">
+          <h3 class="price-name">Landing page</h3>
+          <p class="price-desc">Uma página única para divulgar um produto, serviço ou campanha.</p>
+          <div class="price-value"><b>R$ 500</b><span>projeto fechado</span></div>
+          <ul class="price-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>1 página, design responsivo</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Formulário de contato</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Otimização básica para Google</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Entrega em até 2 dias</li>
+          </ul>
+          <a href="https://wa.me/5563991096328?text=Bem%20vindo%20a%20AVIX" class="btn btn-primary" target="_blank">Solicitar orçamento</a>
+        </div>
+
+        <div class="price-card featured">
+          <span class="price-tag">Mais escolhido</span>
+          <h3 class="price-name">Site institucional</h3>
+          <p class="price-desc">O site completo da sua empresa, com as páginas que um negócio sério precisa.</p>
+          <div class="price-value"><b>R$ 1.000</b><span>projeto fechado</span></div>
+          <ul class="price-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Até 5 páginas (Home, Sobre, Serviços, Contato e mais)</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Design exclusivo para sua marca</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Integração com WhatsApp e redes sociais</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>5 dias de suporte após o lançamento</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Entrega em até 15 dias</li>
+          </ul>
+          <a href="https://wa.me/5563991096328?text=Bem%20vindo%20a%20AVIX" class="btn btn-primary" target="_blank">Solicitar orçamento</a>
+        </div>
+
+        <div class="price-card">
+          <h3 class="price-name">Loja virtual</h3>
+          <p class="price-desc">Site preparado para vender online, com catálogo e pagamento integrado.</p>
+          <div class="price-value"><b>R$ 2.300</b><span>projeto fechado</span></div>
+          <ul class="price-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Catálogo de produtos ilimitado</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Carrinho e pagamento online</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Painel para gerenciar pedidos</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>7 dias de suporte após o lançamento</li>
+          </ul>
+          <a href="https://wa.me/5563991096328?text=Bem%20vindo%20a%20AVIX" class="btn btn-primary" target="_blank">Solicitar orçamento</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <section class="process" id="processo">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Como criamos seu site</h2>
+        <p>Um processo direto, com entregas claras em cada etapa.</p>
+      </div>
+      <div class="process-row">
+        <div class="process-step">
+          <div class="process-num">01</div>
+          <h4>Briefing</h4>
+          <p>Entendemos seu negócio, seu público e o que o site precisa resolver.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-num">02</div>
+          <h4>Design</h4>
+          <p>Criamos o layout e ajustamos com você antes de programar qualquer linha.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-num">03</div>
+          <h4>Desenvolvimento</h4>
+          <p>Codificamos com as tecnologias necessárias, com testes em cada etapa.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-num">04</div>
+          <h4>Lançamento e suporte</h4>
+          <p>Publicamos o site e seguimos disponíveis para ajustes e manutenção.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Sites que já colocamos no ar</h2>
+        <p>Um recorte de projetos entregues em diferentes segmentos.</p>
+      </div>
+      <div class="portfolio-grid">
+        <div class="port-card">
+          <div class="port-preview port-a">
+            <div class="p-bar"></div>
+            <div class="p-line w80"></div>
+            <div class="p-line w60"></div>
+          </div>
+          <div class="port-info">
+            <span>Loja virtual</span>
+            <h4>E-commerce de moda</h4>
+          </div>
+        </div>
+        <div class="port-card">
+          <div class="port-preview port-b">
+            <div class="p-bar"></div>
+            <div class="p-line w80"></div>
+            <div class="p-line w60"></div>
+          </div>
+          <div class="port-info">
+            <span>Site institucional</span>
+            <h4>Clínica odontológica</h4>
+          </div>
+        </div>
+        <div class="port-card">
+          <div class="port-preview port-c">
+            <div class="p-bar"></div>
+            <div class="p-line w80"></div>
+            <div class="p-line w60"></div>
+          </div>
+          <div class="port-info">
+            <span>Landing page</span>
+            <h4>Lançamento de curso</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="depoimentos">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Quem já trabalhou com a Avix</h2>
+        <p>Feedback direto de clientes que tiveram o site entregue pela equipe.</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <p>"O site ficou pronto no prazo combinado e as vendas online aumentaram já no primeiro mês."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">RM</div>
+            <div><b>Renata Moraes</b><span>Loja Bem na Moda</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <p>"A automação de atendimento que a Avix montou reduziu o tempo de resposta pela metade."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">JC</div>
+            <div><b>João Cardoso</b><span>Clínica odontológica Barros</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <p>"Suporte de T.I. rápido sempre que precisamos, e ainda compramos os equipamentos com eles."</p>
+          <div class="testi-person">
+            <div class="testi-avatar">LF</div>
+            <div><b>Lucas Ferreira</b><span>Escritório de contabilidade Zeus</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Vamos colocar seu site no ar</h2>
+          <p>Conta pra gente o que você precisa e a equipe da Avix retorna com uma proposta em até 24 horas.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="mailto:contato@avix.com.br" class="btn btn-on-dark">avixtecnologia31@gmail.com</a>
+          <a href="https://wa.me/5563991096328?text=Bem%20vindo%20a%20AVIX" class="btn btn-primary" target="_blank">Solicitar orçamento</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-mark"></span>Avix</a>
+        <p>Criação de sites, automações, produtos para computador e serviços de T.I. para empresas que querem crescer online.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Serviços</h5>
+        <ul>
+          <li><a href="#servicos">Criação de sites</a></li>
+          <li><a href="#servicos">Automações</a></li>
+          <li><a href="#servicos">Produtos de informática</a></li>
+          <li><a href="#servicos">Suporte de T.I.</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Empresa</h5>
+        <ul>
+          <li><a href="#processo">Como funciona</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#depoimentos">Depoimentos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contato</h5>
+        <ul>
+          <li><a href="mailto:contato@avix.com.br">avixtecnologia31@gmail.com</a></li>
+          <li><a href="#contato">Imperatriz, MA</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Avix. Todos os direitos reservados.</span>
+      <div class="socials">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M7 7v.01M12 17v-4.5a2.5 2.5 0 0 1 5 0V17M12 10v7"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.5 9.5c.3 3 2.7 5.4 5.7 5.7l1-1.5-2.2-1-1 1c-1.2-.6-2.1-1.5-2.7-2.7l1-1-1-2.2-1.5 1z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navEl = document.getElementById('nav');
+  const toggle = document.getElementById('navToggle');
+  toggle.addEventListener('click', () => navEl.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => navEl.classList.remove('open'));
+  });
+</script>
+
+</body>
+</html>
